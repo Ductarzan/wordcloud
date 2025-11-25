@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Survey Collector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: #22c55e;
+  --color-primary-hover: #16a34a;
+  --color-primary-active: #15803d;
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: #22c55e;
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(34, 197, 94, 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  padding: var(--space-20);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-24) var(--space-32);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-32);
+  box-shadow: var(--shadow-lg);
+}
+
+.header h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  margin-bottom: var(--space-24);
+  box-shadow: var(--shadow-md);
+}
+
+.card h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-20);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.form-group {
+  margin-bottom: var(--space-20);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: all 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+.btn {
+  padding: var(--space-12) var(--space-24);
+  border: none;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-family-base);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn-danger {
+  background: var(--color-error);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-small {
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--font-size-sm);
+}
+
+.field-builder {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin-bottom: var(--space-16);
+  background: var(--color-background);
+}
+
+.field-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+  align-items: end;
+}
+
+.qr-container {
+  text-align: center;
+  padding: var(--space-24);
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-primary);
+  margin: var(--space-20) 0;
+}
+
+#qrcode {
+  display: inline-block;
+  padding: var(--space-16);
+}
+
+.survey-link {
+  background: var(--color-bg-3);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin: var(--space-16) 0;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  border: 1px solid var(--color-primary);
+}
+
+.survey-link code {
+  flex: 1;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-20);
+  margin-bottom: var(--space-24);
+}
+
+.stat-card {
+  background: var(--color-bg-3);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.stat-number {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  display: block;
+}
+
+.stat-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  margin-top: var(--space-8);
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: var(--space-20);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+table th,
+table td {
+  padding: var(--space-12);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+table th {
+  background: var(--color-bg-3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  position: sticky;
+  top: 0;
+}
+
+table tr:hover {
+  background: var(--color-bg-1);
+}
+
+.success-message {
+  background: var(--color-bg-3);
+  color: var(--color-success);
+  padding: var(--space-20);
+  border-radius: var(--radius-base);
+  text-align: center;
+  margin: var(--space-20) 0;
+  border: 2px solid var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.error-message {
+  background: rgba(var(--color-red-500-rgb), 0.1);
+  color: var(--color-error);
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  margin: var(--space-12) 0;
+  border: 1px solid var(--color-error);
+}
+
+.hidden {
+  display: none;
+}
+
+.loading {
+  text-align: center;
+  padding: var(--space-20);
+  color: var(--color-text-secondary);
+}
+
+.btn-group {
+  display: flex;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.form-survey {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.option-input {
+  margin-top: var(--space-8);
+  padding-left: var(--space-16);
+}
+
+.option-item {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  align-items: center;
+}
+
+.required {
+  color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: var(--space-12);
+  }
+
+  .header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .field-item {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: var(--font-size-xs);
+  }
+
+  table th,
+  table td {
+    padding: var(--space-8);
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-qrcode"></i> QR Survey Collector</h1>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel">
+            <!-- Create Survey Section -->
+            <div class="card" id="createSurveyCard">
+                <h2><i class="fas fa-plus-circle"></i> Tạo Khảo Sát Mới</h2>
+                <div class="form-group">
+                    <label class="form-label">Tiêu Đề Khảo Sát <span class="required">*</span></label>
+                    <input type="text" id="surveyTitle" class="form-control" placeholder="Nhập tiêu đề khảo sát...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Các Trường Dữ Liệu</label>
+                    <div id="fieldBuilder" class="field-builder">
+                        <!-- Fields will be added here dynamically -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="addField()">
+                        <i class="fas fa-plus"></i> Thêm Trường
+                    </button>
+                </div>
+
+                <button class="btn btn-primary" onclick="createSurvey()">
+                    <i class="fas fa-rocket"></i> Tạo Khảo Sát
+                </button>
+            </div>
+
+            <!-- Survey Created Section -->
+            <div class="card hidden" id="surveyCreatedCard">
+                <h2><i class="fas fa-check-circle"></i> Khảo Sát Đã Tạo</h2>
+                
+                <div class="survey-link">
+                    <code id="surveyLink"></code>
+                    <button class="btn btn-small btn-secondary" onclick="copyLink()">
+                        <i class="fas fa-copy"></i> Sao chép
+                    </button>
+                </div>
+
+                <div class="qr-container">
+                    <div id="qrcode"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="downloadQR()">
+                        <i class="fas fa-download"></i> Tải QR Code
+                    </button>
+                    <button class="btn btn-secondary" onclick="regenerateQR()">
+                        <i class="fas fa-sync"></i> Tạo Lại QR
+                    </button>
+                    <button class="btn btn-secondary" onclick="createNewSurvey()">
+                        <i class="fas fa-plus"></i> Tạo Khảo Sát Mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responses Dashboard -->
+            <div class="card hidden" id="responsesCard">
+                <h2><i class="fas fa-chart-bar"></i> Bảng Điều Khiển Phản Hồi</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalResponses">0</span>
+                        <span class="stat-label">Tổng Phản Hồi</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="exportCSV()">
+                        <i class="fas fa-file-csv"></i> Xuất CSV
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAllResponses()">
+                        <i class="fas fa-trash"></i> Xóa Tất Cả
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="responsesTable">
+                        <thead>
+                            <tr>
+                                <th>Thời Gian</th>
+                                <!-- Dynamic columns will be added here -->
+                                <th>Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="responsesBody">
+                            <!-- Responses will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Form -->
+        <div id="userPanel" class="hidden">
+            <div class="card form-survey">
+                <h2 id="formTitle"></h2>
+                <form id="surveyForm">
+                    <div id="formFields">
+                        <!-- Form fields will be generated here -->
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-20);">
+                        <i class="fas fa-paper-plane"></i> Gửi Phản Hồi
+                    </button>
+                </form>
+                <div id="successMessage" class="success-message hidden">
+                    <i class="fas fa-check-circle" style="font-size: 48px; margin-bottom: var(--space-16);"></i>
+                    <h3>Cảm ơn bạn đã phản hồi!</h3>
+                    <p style="margin: var(--space-16) 0;">Phản hồi của bạn đã được ghi nhận thành công.</p>
+                    <button class="btn btn-primary" onclick="fillAnother()">
+                        <i class="fas fa-redo"></i> Điền Phản Hồi Khác
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+// In-memory storage
+let surveys = [];
+let responses = [];
+let currentSurvey = null;
+let fieldCounter = 0;
+let qrCodeInstance = null;
+
+// Initialize app
+function init() {
+    const hash = window.location.hash;
+    
+    if (hash.startsWith('#survey/')) {
+        // User view - show survey form
+        const surveyId = hash.replace('#survey/', '');
+        loadSurveyForm(surveyId);
+    } else {
+        // Admin view
+        showAdminPanel();
+        // Add initial field
+        addField();
+    }
+}
+
+// Show admin panel
+function showAdminPanel() {
+    document.getElementById('adminPanel').classList.remove('hidden');
+    document.getElementById('userPanel').classList.add('hidden');
+}
+
+// Show user panel
+function showUserPanel() {
+    document.getElementById('adminPanel').classList.add('hidden');
+    document.getElementById('userPanel').classList.remove('hidden');
+}
+
+// Add field to form builder
+function addField() {
+    fieldCounter++;
+    const fieldBuilder = document.getElementById('fieldBuilder');
+    const fieldId = 'field_' + fieldCounter;
+    
+    const fieldDiv = document.createElement('div');
+    fieldDiv.className = 'field-item';
+    fieldDiv.id = fieldId;
+    fieldDiv.innerHTML = `
+        <div class="form-group" style="margin-bottom: 0;">
+            <input type="text" class="form-control field-name" placeholder="Tên trường" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <select class="form-control field-type" onchange="handleFieldTypeChange('${fieldId}')">
+                <option value="text">Text</option>
+                <option value="email">Email</option>
+                <option value="number">Number</option>
+                <option value="textarea">Textarea</option>
+                <option value="multiple_choice">Multiple Choice</option>
+            </select>
+        </div>
+        <button type="button" class="btn btn-danger btn-small" onclick="removeField('${fieldId}')">
+            <i class="fas fa-trash"></i>
+        </button>
+        <div class="option-input hidden" id="options_${fieldId}">
+            <label class="form-label">Các Lựa Chọn (mỗi dòng một lựa chọn):</label>
+            <textarea class="form-control field-options" rows="3" placeholder="Lựa chọn 1\nLựa chọn 2\nLựa chọn 3"></textarea>
+        </div>
+    `;
+    
+    fieldBuilder.appendChild(fieldDiv);
+}
+
+// Handle field type change
+function handleFieldTypeChange(fieldId) {
+    const fieldDiv = document.getElementById(fieldId);
+    const typeSelect = fieldDiv.querySelector('.field-type');
+    const optionsDiv = fieldDiv.querySelector(`#options_${fieldId}`);
+    
+    if (typeSelect.value === 'multiple_choice') {
+        optionsDiv.classList.remove('hidden');
+    } else {
+        optionsDiv.classList.add('hidden');
+    }
+}
+
+// Remove field
+function removeField(fieldId) {
+    const field = document.getElementById(fieldId);
+    if (field) {
+        field.remove();
+    }
+}
+
+// Generate unique ID
+function generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+// Create survey
+function createSurvey() {
+    const title = document.getElementById('surveyTitle').value.trim();
+    
+    if (!title) {
+        alert('Vui lòng nhập tiêu đề khảo sát!');
+        return;
+    }
+    
+    const fieldItems = document.querySelectorAll('.field-item');
+    if (fieldItems.length === 0) {
+        alert('Vui lòng thêm ít nhất một trường!');
+        return;
+    }
+    
+    const fields = [];
+    let valid = true;
+    
+    fieldItems.forEach((item) => {
+        const name = item.querySelector('.field-name').value.trim();
+        const type = item.querySelector('.field-type').value;
+        
+        if (!name) {
+            valid = false;
+            return;
+        }
+        
+        const field = {
+            id: generateId(),
+            name: name,
+            type: type,
+            required: true
+        };
+        
+        if (type === 'multiple_choice') {
+            const optionsText = item.querySelector('.field-options').value.trim();
+            if (!optionsText) {
+                valid = false;
+                return;
+            }
+            field.options = optionsText.split('\n').map(opt => opt.trim()).filter(opt => opt);
+        }
+        
+        fields.push(field);
+    });
+    
+    if (!valid) {
+        alert('Vui lòng điền đầy đủ thông tin cho tất cả các trường!');
+        return;
+    }
+    
+    const survey = {
+        id: generateId(),
+        title: title,
+        fields: fields,
+        createdAt: new Date().toISOString()
+    };
+    
+    surveys.push(survey);
+    currentSurvey = survey;
+    
+    // Show survey created card
+    document.getElementById('createSurveyCard').classList.add('hidden');
+    document.getElementById('surveyCreatedCard').classList.remove('hidden');
+    document.getElementById('responsesCard').classList.remove('hidden');
+    
+    // Generate and display QR code
+    displaySurveyLink();
+    generateQRCode();
+    
+    // Update responses table headers
+    updateResponsesTable();
+}
+
+// Display survey link
+function displaySurveyLink() {
+    const surveyUrl = window.location.origin + window.location.pathname + '#survey/' + currentSurvey.id;
+    document.getElementById('surveyLink').textContent = surveyUrl;
+}
+
+// Generate QR Code
+function generateQRCode() {
+    const qrContainer = document.getElementById('qrcode');
+    qrContainer.innerHTML = '';
+    
+    const surveyUrl = window.location.origin + window.location.pathname + '#survey/' + currentSurvey.id;
+    
+    qrCodeInstance = new QRCode(qrContainer, {
+        text: surveyUrl,
+        width: 256,
+        height: 256,
+        colorDark: '#22c55e',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
+
+// Copy survey link
+function copyLink() {
+    const linkText = document.getElementById('surveyLink').textContent;
+    
+    // Create temporary textarea
+    const textarea = document.createElement('textarea');
+    textarea.value = linkText;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    
+    try {
+        document.execCommand('copy');
+        alert('Đã sao chép link!');
+    } catch (err) {
+        alert('Không thể sao chép. Vui lòng sao chép thủ công.');
+    }
+    
+    document.body.removeChild(textarea);
+}
+
+// Download QR Code
+function downloadQR() {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (!canvas) return;
+    
+    const url = canvas.toDataURL('image/png');
+    const link = document.createElement('a');
+    link.download = 'qr-code-survey.png';
+    link.href = url;
+    link.click();
+}
+
+// Regenerate QR Code
+function regenerateQR() {
+    generateQRCode();
+    alert('Đã tạo lại QR Code!');
+}
+
+// Create new survey
+function createNewSurvey() {
+    if (confirm('Bạn có chắc muốn tạo khảo sát mới? Khảo sát hiện tại sẽ được thay thế.')) {
+        // Reset form
+        document.getElementById('surveyTitle').value = '';
+        document.getElementById('fieldBuilder').innerHTML = '';
+        fieldCounter = 0;
+        addField();
+        
+        // Show create card
+        document.getElementById('createSurveyCard').classList.remove('hidden');
+        document.getElementById('surveyCreatedCard').classList.add('hidden');
+        document.getElementById('responsesCard').classList.add('hidden');
+        
+        // Keep old survey data
+        currentSurvey = null;
+    }
+}
+
+// Load survey form for users
+function loadSurveyForm(surveyId) {
+    const survey = surveys.find(s => s.id === surveyId);
+    
+    if (!survey) {
+        alert('Khảo sát không tồn tại!');
+        window.location.hash = '';
+        location.reload();
+        return;
+    }
+    
+    showUserPanel();
+    document.getElementById('formTitle').textContent = survey.title;
+    
+    const formFields = document.getElementById('formFields');
+    formFields.innerHTML = '';
+    
+    survey.fields.forEach(field => {
+        const fieldDiv = document.createElement('div');
+        fieldDiv.className = 'form-group';
+        
+        let fieldHTML = `
+            <label class="form-label">
+                ${field.name}
+                ${field.required ? '<span class="required">*</span>' : ''}
+            </label>
+        `;
+        
+        switch (field.type) {
+            case 'text':
+                fieldHTML += `<input type="text" class="form-control" name="${field.id}" ${field.required ? 'required' : ''}>`;
+                break;
+            case 'email':
+                fieldHTML += `<input type="email" class="form-control" name="${field.id}" ${field.required ? 'required' : ''}>`;
+                break;
+            case 'number':
+                fieldHTML += `<input type="number" class="form-control" name="${field.id}" ${field.required ? 'required' : ''}>`;
+                break;
+            case 'textarea':
+                fieldHTML += `<textarea class="form-control" name="${field.id}" rows="4" ${field.required ? 'required' : ''}></textarea>`;
+                break;
+            case 'multiple_choice':
+                fieldHTML += `<select class="form-control" name="${field.id}" ${field.required ? 'required' : ''}>`;
+                fieldHTML += '<option value="">Chọn một lựa chọn...</option>';
+                field.options.forEach(option => {
+                    fieldHTML += `<option value="${option}">${option}</option>`;
+                });
+                fieldHTML += '</select>';
+                break;
+        }
+        
+        fieldDiv.innerHTML = fieldHTML;
+        formFields.appendChild(fieldDiv);
+    });
+    
+    // Setup form submission
+    const form = document.getElementById('surveyForm');
+    form.onsubmit = function(e) {
+        e.preventDefault();
+        submitResponse(surveyId);
+    };
+}
+
+// Submit response
+function submitResponse(surveyId) {
+    const survey = surveys.find(s => s.id === surveyId);
+    if (!survey) return;
+    
+    const formData = new FormData(document.getElementById('surveyForm'));
+    const data = {};
+    
+    survey.fields.forEach(field => {
+        data[field.name] = formData.get(field.id) || '';
+    });
+    
+    const response = {
+        id: generateId(),
+        surveyId: surveyId,
+        data: data,
+        timestamp: new Date().toISOString()
+    };
+    
+    responses.push(response);
+    
+    // Show success message
+    document.getElementById('surveyForm').classList.add('hidden');
+    document.getElementById('successMessage').classList.remove('hidden');
+    
+    // Update admin dashboard if survey is current
+    if (currentSurvey && currentSurvey.id === surveyId) {
+        updateResponsesTable();
+    }
+}
+
+// Fill another response
+function fillAnother() {
+    document.getElementById('surveyForm').reset();
+    document.getElementById('surveyForm').classList.remove('hidden');
+    document.getElementById('successMessage').classList.add('hidden');
+}
+
+// Update responses table
+function updateResponsesTable() {
+    if (!currentSurvey) return;
+    
+    const surveyResponses = responses.filter(r => r.surveyId === currentSurvey.id);
+    
+    // Update total count
+    document.getElementById('totalResponses').textContent = surveyResponses.length;
+    
+    // Update table headers
+    const thead = document.querySelector('#responsesTable thead tr');
+    thead.innerHTML = '<th>Thời Gian</th>';
+    currentSurvey.fields.forEach(field => {
+        thead.innerHTML += `<th>${field.name}</th>`;
+    });
+    thead.innerHTML += '<th>Hành Động</th>';
+    
+    // Update table body
+    const tbody = document.getElementById('responsesBody');
+    tbody.innerHTML = '';
+    
+    if (surveyResponses.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="${currentSurvey.fields.length + 2}" style="text-align: center; color: var(--color-text-secondary);">
+                    Chưa có phản hồi nào
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    surveyResponses.reverse().forEach(response => {
+        const row = document.createElement('tr');
+        
+        // Timestamp
+        const timestamp = new Date(response.timestamp);
+        const timeStr = timestamp.toLocaleString('vi-VN');
+        row.innerHTML = `<td>${timeStr}</td>`;
+        
+        // Response data
+        currentSurvey.fields.forEach(field => {
+            const value = response.data[field.name] || '-';
+            row.innerHTML += `<td>${value}</td>`;
+        });
+        
+        // Actions
+        row.innerHTML += `
+            <td>
+                <button class="btn btn-danger btn-small" onclick="deleteResponse('${response.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        
+        tbody.appendChild(row);
+    });
+}
+
+// Delete response
+function deleteResponse(responseId) {
+    if (confirm('Bạn có chắc muốn xóa phản hồi này?')) {
+        const index = responses.findIndex(r => r.id === responseId);
+        if (index !== -1) {
+            responses.splice(index, 1);
+            updateResponsesTable();
+        }
+    }
+}
+
+// Clear all responses
+function clearAllResponses() {
+    if (!currentSurvey) return;
+    
+    if (confirm('Bạn có chắc muốn xóa TẤT CẢ phản hồi? Hành động này không thể hoàn tác!')) {
+        responses = responses.filter(r => r.surveyId !== currentSurvey.id);
+        updateResponsesTable();
+    }
+}
+
+// Export to CSV
+function exportCSV() {
+    if (!currentSurvey) return;
+    
+    const surveyResponses = responses.filter(r => r.surveyId === currentSurvey.id);
+    
+    if (surveyResponses.length === 0) {
+        alert('Không có dữ liệu để xuất!');
+        return;
+    }
+    
+    // Build CSV content
+    let csv = '\uFEFF'; // UTF-8 BOM for Excel compatibility
+    
+    // Headers
+    const headers = ['Thời Gian'];
+    currentSurvey.fields.forEach(field => {
+        headers.push(field.name);
+    });
+    csv += headers.map(h => `"${h}"`).join(',') + '\n';
+    
+    // Data rows
+    surveyResponses.forEach(response => {
+        const row = [];
+        
+        // Timestamp
+        const timestamp = new Date(response.timestamp);
+        row.push(timestamp.toLocaleString('vi-VN'));
+        
+        // Response data
+        currentSurvey.fields.forEach(field => {
+            const value = response.data[field.name] || '';
+            // Escape quotes and wrap in quotes
+            row.push(`"${String(value).replace(/"/g, '""')}"`);
+        });
+        
+        csv += row.join(',') + '\n';
+    });
+    
+    // Download CSV
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `survey-responses-${Date.now()}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// Initialize on page load
+window.addEventListener('load', init);
+window.addEventListener('hashchange', init);
+    </script>
+</body>
+</html>
